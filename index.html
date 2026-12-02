@@ -1,12 +1,280 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurelia AI Brand Atelier</title><style>
-:root{--ink:#171512;--paper:#f3eee4;--wine:#743b40;--sage:#667064;--gold:#b58d4c;--line:rgba(23,21,18,.17)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}button,input,textarea{font:inherit}.top{position:fixed;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;color:white;background:linear-gradient(#171512aa,transparent)}.logo{font:25px Georgia,serif;letter-spacing:.15em}.nav{display:flex;gap:24px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}.nav a{color:inherit;text-decoration:none}.hero{min-height:100vh;display:grid;align-items:end;padding:140px 5vw 70px;color:white;background:linear-gradient(90deg,#111c,#1112),radial-gradient(circle at 75% 25%,#d9bc8e 0 7%,transparent 8%),linear-gradient(135deg,#9c8b72,#344138 70%)}h1{margin:0;max-width:1200px;font:400 clamp(75px,12vw,190px)/.74 Georgia,serif;letter-spacing:-.07em}.hero em{display:block;margin-left:16vw;color:#ead6b4}.hero p{max-width:460px;font:20px/1.5 Georgia,serif}.marquee{overflow:hidden;padding:19px;background:var(--ink);color:white;white-space:nowrap;font:italic 22px Georgia,serif;word-spacing:38px}.section{padding:120px 5vw}.kicker{font-size:9px;letter-spacing:.22em;text-transform:uppercase}.title{margin:20px 0 60px;font:400 clamp(58px,9vw,138px)/.82 Georgia,serif;letter-spacing:-.055em}.title em{color:var(--wine)}.console{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line);background:#fff}.panel{padding:42px;border-right:1px solid var(--line)}.panel:last-child{border:0;background:var(--ink);color:white}.label{display:block;margin:22px 0 9px;font-size:9px;letter-spacing:.16em;text-transform:uppercase}textarea,input{width:100%;border:1px solid var(--line);background:transparent;padding:16px;outline:none}textarea{min-height:150px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:1px solid var(--ink);padding:15px 21px;background:var(--ink);color:white;font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}.btn.alt{background:transparent;color:var(--ink)}.btn.light{border-color:#fff;background:white;color:var(--ink)}.status{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:25px;background:#ffffff24}.stat{padding:20px;background:var(--ink)}.stat b{display:block;margin-top:8px;font:28px Georgia,serif}.prompt-chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{border:1px solid var(--line);padding:9px 12px;background:transparent;font-size:9px}.gallery{columns:3 280px;column-gap:14px}.card{position:relative;margin:0 0 14px;break-inside:avoid;overflow:hidden;background:#ddd}.card img{display:block;width:100%;transition:.6s}.card:hover img{transform:scale(1.03)}.empty{padding:60px;border:1px solid var(--line);text-align:center;font:28px Georgia,serif}.footer{padding:120px 5vw 35px;background:var(--ink);color:white}.footer h2{margin:0;font:clamp(70px,12vw,180px)/.76 Georgia,serif;letter-spacing:-.06em}.footer h2 em{color:#c9a46c}.footline{display:flex;justify-content:space-between;margin-top:90px;padding-top:25px;border-top:1px solid #ffffff26;font-size:8px;letter-spacing:.18em;text-transform:uppercase}.toast{position:fixed;right:24px;bottom:24px;padding:14px 18px;background:var(--wine);color:#fff;opacity:0;transform:translateY(10px);transition:.3s}.toast.on{opacity:1;transform:none}@media(max-width:800px){.nav{display:none}.console{grid-template-columns:1fr}.panel{border-right:0;border-bottom:1px solid var(--line)}.hero em{margin-left:0}.gallery{columns:1}.footline{flex-direction:column;gap:12px}}
-</style></head><body><header class="top"><div class="logo">AURELIA</div><nav class="nav"><a href="#atelier">AI Atelier</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></header><section class="hero"><div><div class="kicker">Brand design × AMD DirectML</div><h1>Imagine.<em>Generate.</em>Art direct.</h1><p>A cinematic brand studio with your local AMD image generator built directly into the experience.</p></div></section><div class="marquee">IDENTITY ✦ PACKAGING ✦ CAMPAIGNS ✦ MOODBOARDS ✦ SOCIAL MOCKUPS ✦ ART DIRECTION ✦</div><section class="section" id="atelier"><div class="kicker">Integrated generation studio</div><h2 class="title">Your local AI,<br><em>inside the website.</em></h2><div class="console"><div class="panel"><label class="label" for="prompt">Creative direction</label><textarea id="prompt">luxury botanical skincare campaign, sculptural cream packaging, deep burgundy backdrop, soft directional studio light, editorial art direction</textarea><div class="prompt-chips"><button class="chip">Luxury perfume packaging</button><button class="chip">Editorial fashion campaign</button><button class="chip">Minimal coffee branding</button><button class="chip">Elegant social media mockup</button></div><div class="actions"><button class="btn" id="generate">Generate concept</button><button class="btn alt" id="refresh">Refresh gallery</button></div></div><div class="panel"><div class="kicker">Automatic collection</div><h3 style="font:42px Georgia,serif;margin:20px 0">Build a complete campaign while you work.</h3><label class="label">Run time in minutes</label><input id="minutes" type="number" min="1" max="240" value="30"><label class="label">Maximum images</label><input id="maxImages" type="number" min="1" max="100" value="8"><div class="actions"><button class="btn light" id="autoStart">Start auto studio</button><button class="btn" style="border-color:#fff" id="autoStop">Stop</button></div><div class="status"><div class="stat">GPU studio<b id="gpuState">Idle</b></div><div class="stat">Gallery<b id="count">0</b></div><div class="stat">Auto mode<b id="autoState">Off</b></div><div class="stat">Created<b id="made">0</b></div></div><p id="error" style="color:#efaaa3;font-size:12px;line-height:1.5"></p></div></div></section><section class="section" id="gallery" style="background:#e7dfd1"><div class="kicker">Generated collection</div><h2 class="title">A living visual<br><em>brand world.</em></h2><div id="galleryGrid" class="gallery"><div class="empty">Your generated work will appear here.</div></div></section><footer class="footer" id="contact"><div class="kicker">Aurelia creative systems</div><h2>Make something<br><em>unmistakable.</em></h2><div class="footline"><span>Local AMD generation</span><span>Identity · Packaging · Campaigns</span><span>Built for Matthew</span></div></footer><div class="toast" id="toast"></div><script>
-const $=s=>document.querySelector(s), toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
-async function api(url,options){const r=await fetch(url,options);let j={};try{j=await r.json()}catch(_){}if(!r.ok)throw new Error(j.error||('Server error '+r.status+' - check the PowerShell window'));return j}
-async function refreshStatus(){try{const s=await api('/api/status');$('#gpuState').textContent=s.loading_model?'Loading model':(s.generating||s.single_running)?'Creating':'Idle';$('#autoState').textContent=s.auto_running?'On':'Off';$('#count').textContent=s.gallery_count;$('#made').textContent=s.images_made;$('#error').textContent=s.last_error||''}catch(e){$('#error').textContent=e.message}}
-let lastKey='';async function gallery(){let items;try{items=await api('/api/gallery')}catch(e){return}const key=items.map(x=>x.name+x.created).join('|');if(key===lastKey)return;lastKey=key;const g=$('#galleryGrid');g.innerHTML=items.length?items.map(x=>`<figure class="card"><img loading="lazy" src="${x.url}?v=${x.created}" alt="Generated brand concept"></figure>`).join(''):'<div class="empty">Your generated work will appear here.</div>'}
-$('#generate').onclick=async()=>{try{await api('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:$('#prompt').value})});toast('Generation started');refreshStatus()}catch(e){toast(e.message)}};
-$('#autoStart').onclick=async()=>{try{await api('/api/auto/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({minutes:+$('#minutes').value,max_images:+$('#maxImages').value,base_prompt:$('#prompt').value})});toast('Auto studio started');refreshStatus()}catch(e){toast(e.message)}};
-$('#autoStop').onclick=async()=>{await api('/api/auto/stop',{method:'POST'});toast('Stop requested');refreshStatus()};$('#refresh').onclick=()=>{lastKey='';gallery()};
-document.querySelectorAll('.chip').forEach(x=>x.onclick=()=>$('#prompt').value=x.textContent+', premium brand photography, art directed, refined materials, sophisticated color palette');gallery();refreshStatus();setInterval(()=>{refreshStatus();gallery()},3000);
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CKM Brand Atelier</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navigation">
+        <a href="/" class="brand-logo">CKM Brand Atelier</a>
+
+        <div class="navigation-links">
+            <a href="#studio">AI Studio</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div id="modelStatus">AI model: checking</div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">AI Brand Design Studio</p>
+            <h1>CKM Brand Atelier</h1>
+            <p>Add your main website description here.</p>
+            <a href="#studio" class="primary-button">Open the Studio</a>
+        </div>
+
+        <div class="hero-image">
+            <!-- Add your CKM logo or hero image here. -->
+        </div>
+    </section>
+
+    <section id="studio" class="studio-section">
+        <div class="studio-heading">
+            <p class="eyebrow">Customer Art Direction</p>
+            <h2>Design Your Image</h2>
+            <p>Choose the colors, style, composition, and settings that will build the AI prompt.</p>
+        </div>
+
+        <div class="studio-layout">
+            <aside class="control-panel">
+                <form id="designForm">
+                    <div class="form-field">
+                        <label for="subject">What should the image show?</label>
+                        <textarea id="subject" name="subject" placeholder="Describe the image you want..." required></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="industry">Industry</label>
+                        <select id="industry" name="industry">
+                            <option value="creative-studio">Creative Studio</option>
+                            <option value="fashion">Fashion and Beauty</option>
+                            <option value="coffee">Coffee and Hospitality</option>
+                            <option value="technology">Technology</option>
+                            <option value="automotive">Automotive</option>
+                            <option value="real-estate">Real Estate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="designType">Design Type</label>
+                        <select id="designType" name="designType">
+                            <option value="brand-campaign">Brand Campaign</option>
+                            <option value="logo-concept">Logo Concept</option>
+                            <option value="mood-board">Mood Board</option>
+                            <option value="packaging">Packaging Mockup</option>
+                            <option value="social-media">Social Media Campaign</option>
+                            <option value="website-hero">Website Hero Image</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="form-field">
+                        <legend>Visual Style</legend>
+                        <div id="styleOptions" class="style-options">
+                            <button type="button" class="style-button active" data-style="Luxury editorial">Luxury Editorial</button>
+                            <button type="button" class="style-button" data-style="Minimal">Minimal</button>
+                            <button type="button" class="style-button" data-style="Avant-garde">Avant-Garde</button>
+                            <button type="button" class="style-button" data-style="Organic">Organic</button>
+                            <button type="button" class="style-button" data-style="Cinematic">Cinematic</button>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <label for="lighting">Lighting</label>
+                        <select id="lighting" name="lighting">
+                            <option value="soft studio lighting">Soft Studio Lighting</option>
+                            <option value="golden hour lighting">Golden-Hour Lighting</option>
+                            <option value="cinematic lighting">Cinematic Lighting</option>
+                            <option value="bright daylight">Bright Daylight</option>
+                            <option value="moody lighting">Moody Lighting</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="composition">Composition</label>
+                        <select id="composition" name="composition">
+                            <option value="editorial composition">Editorial Composition</option>
+                            <option value="centered composition">Centered Composition</option>
+                            <option value="asymmetrical composition">Asymmetrical Composition</option>
+                            <option value="macro product detail">Macro Product Detail</option>
+                            <option value="wide environmental scene">Wide Environmental Scene</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="details">Materials and Details</label>
+                        <textarea id="details" name="details" placeholder="Embossed paper, brushed gold, soft shadows..."></textarea>
+                    </div>
+
+                    <fieldset class="form-field">
+                        <legend>Custom Color Palette</legend>
+                        <div id="colorPalette" class="color-palette">
+                            <div class="color-field">
+                                <input type="color" id="colorOne" value="#D9BD72">
+                                <label for="colorOne">Primary</label>
+                            </div>
+                            <div class="color-field">
+                                <input type="color" id="colorTwo" value="#8A1C3A">
+                                <label for="colorTwo">Secondary</label>
+                            </div>
+                            <div class="color-field">
+                                <input type="color" id="colorThree" value="#42584E">
+                                <label for="colorThree">Accent</label>
+                            </div>
+                            <div class="color-field">
+                                <input type="color" id="colorFour" value="#F3EDE1">
+                                <label for="colorFour">Background</label>
+                            </div>
+                            <div class="color-field">
+                                <input type="color" id="colorFive" value="#171713">
+                                <label for="colorFive">Dark Tone</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <label for="avoid">What should the AI avoid?</label>
+                        <textarea id="avoid" name="avoid" placeholder="Watermarks, distorted objects, blurry details..."></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="imageAmount">Amount of Images</label>
+                        <input type="number" id="imageAmount" name="imageAmount" min="1" max="8" value="4">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="aspectRatio">Image Shape</label>
+                        <select id="aspectRatio" name="aspectRatio">
+                            <option value="landscape">Landscape 16:9</option>
+                            <option value="square">Square 1:1</option>
+                            <option value="portrait">Portrait 9:16</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="qualityLevel">CPU Quality Check</label>
+                        <select id="qualityLevel" name="qualityLevel">
+                            <option value="relaxed">Relaxed</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="strict">Strict and Palette Matching</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="buildPromptButton">Build Prompt</button>
+                        <button type="submit" id="generateButton">Generate Images</button>
+                        <button type="button" id="cancelButton" disabled>Stop Generation</button>
+                    </div>
+                </form>
+            </aside>
+
+            <section class="generation-panel">
+                <div class="prompt-section">
+                    <p class="eyebrow">Final AI Prompt</p>
+                    <h2>Your Generated Prompt</h2>
+                    <p>This prompt will be sent to the backend image generator.</p>
+
+                    <div id="promptPreview" class="prompt-preview">
+                        Your generated prompt will appear here.
+                    </div>
+
+                    <button type="button" id="copyPromptButton">Copy Prompt</button>
+                </div>
+
+                <div id="generationProgress" class="generation-progress" hidden>
+                    <div class="progress-heading">
+                        <strong id="progressTitle">Preparing Image Batch</strong>
+                        <span id="progressCount">0 / 0 approved</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div id="progressBarFill" class="progress-bar-fill"></div>
+                    </div>
+
+                    <p id="generationMessage">Waiting to begin.</p>
+                </div>
+
+                <div class="generation-statistics">
+                    <div class="statistic">
+                        <strong id="approvedCount">0</strong>
+                        <span>Approved</span>
+                    </div>
+                    <div class="statistic">
+                        <strong id="attemptCount">0</strong>
+                        <span>Attempts</span>
+                    </div>
+                    <div class="statistic">
+                        <strong id="averageRenderTime">0s</strong>
+                        <span>Average Render</span>
+                    </div>
+                    <div class="statistic">
+                        <strong id="redoCount">0</strong>
+                        <span>Regenerated</span>
+                    </div>
+                </div>
+
+                <section id="gallery" class="gallery-section">
+                    <div class="section-heading">
+                        <p class="eyebrow">Approved Results</p>
+                        <h2>Generated Images</h2>
+                    </div>
+
+                    <div id="imageGallery" class="image-gallery">
+                        <!-- Approved images will be inserted here. -->
+                    </div>
+
+                    <div id="emptyGallery" class="empty-gallery">
+                        Your approved images will appear here when the batch is complete.
+                    </div>
+                </section>
+
+                <section class="quality-section">
+                    <div class="section-heading">
+                        <p class="eyebrow">Automatic Inspection</p>
+                        <h2>CPU Quality-Check Log</h2>
+                        <p>Failed images will be rejected and generated again.</p>
+                    </div>
+
+                    <div id="qualityLog" class="quality-log">
+                        <!-- Quality-check results will be inserted here. -->
+                    </div>
+                </section>
+            </section>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div>
+            <p class="eyebrow">About CKM</p>
+            <h2>Add Your Brand Story</h2>
+            <p>Fill this section with information about CKM Brand Atelier and your creative approach.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div>
+        <strong>CKM Brand Atelier</strong>
+        <p>Add your footer description here.</p>
+    </div>
+
+    <div>
+        <a href="#studio">AI Studio</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+    </div>
+
+    <p>&copy; 2026 CKM Brand Atelier</p>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
