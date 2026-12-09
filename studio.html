@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Brand | Brand Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Brand Lab</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="studio.html">Create a Brand</a>
+        </nav>
+    </header>
+
+    <main class="studio">
+        <h2>Create Your Brand</h2>
+        <p>Tell us a little about your business and ideas.</p>
+
+        <div class="progress">
+            <div class="step active">
+                <span>1</span>
+                <p>Business</p>
+            </div>
+            <div class="step">
+                <span>2</span>
+                <p>Colors</p>
+            </div>
+            <div class="step">
+                <span>3</span>
+                <p>Personality</p>
+            </div>
+            <div class="step">
+                <span>4</span>
+                <p>Marketing</p>
+            </div>
+            <div class="step">
+                <span>5</span>
+                <p>Notes</p>
+            </div>
+        </div>
+
+        <form id="brandForm">
+
+            <section class="form-page">
+                <h3>Business Information</h3>
+
+                <label for="businessName">Business Name</label>
+                <input type="text" id="businessName"
+                    placeholder="Enter a name or leave blank">
+
+                <label for="business">Describe your business</label>
+                <textarea id="business" required
+                    placeholder="What does your business sell or offer?"></textarea>
+
+                <label for="audience">Target Audience</label>
+                <input type="text" id="audience"
+                    placeholder="Who are your customers?">
+            </section>
+
+            <section class="form-page" hidden>
+                <h3>Colors</h3>
+
+                <label for="colors">Preferred Colors</label>
+                <input type="text" id="colors"
+                    placeholder="Example: pink, yellow, light blue">
+
+                <label for="colorNotes">Color Preferences</label>
+                <textarea id="colorNotes"
+                    placeholder="Pastels, bright colors, neutral colors, etc."></textarea>
+            </section>
+
+            <section class="form-page" hidden>
+                <h3>Brand Personality</h3>
+                <p>Select the styles that fit your business.</p>
+
+                <div class="options">
+                    <label><input type="checkbox" name="personality" value="Bold"> Bold</label>
+                    <label><input type="checkbox" name="personality" value="Playful"> Playful</label>
+                    <label><input type="checkbox" name="personality" value="Modern"> Modern</label>
+                    <label><input type="checkbox" name="personality" value="Minimal"> Minimal</label>
+                    <label><input type="checkbox" name="personality" value="Elegant"> Elegant</label>
+                    <label><input type="checkbox" name="personality" value="Retro"> Retro</label>
+                    <label><input type="checkbox" name="personality" value="Futuristic"> Futuristic</label>
+                    <label><input type="checkbox" name="personality" value="Soft"> Soft</label>
+                </div>
+            </section>
+
+            <section class="form-page" hidden>
+                <h3>Social Media and Marketing</h3>
+
+                <label for="marketing">Marketing Ideas</label>
+                <textarea id="marketing"
+                    placeholder="How would you like to promote your business?"></textarea>
+
+                <label for="platforms">Social Media Platforms</label>
+                <input type="text" id="platforms"
+                    placeholder="Instagram, TikTok, Facebook, etc.">
+            </section>
+
+            <section class="form-page" hidden>
+                <h3>Additional Information</h3>
+
+                <label for="notes">Anything else?</label>
+                <textarea id="notes"
+                    placeholder="Logo ideas, packaging, inspiration, or other details"></textarea>
+            </section>
+
+            <div class="form-buttons">
+                <button type="button" id="backBtn" disabled>Back</button>
+                <button type="button" id="nextBtn">Next</button>
+                <button type="submit" id="generateBtn" hidden>Generate Brand</button>
+            </div>
+
+            <p id="status"></p>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>Brand Lab | CSCI 331 Group Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

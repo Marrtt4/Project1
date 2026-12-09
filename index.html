@@ -1,280 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CKM Brand Atelier</title>
-
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Brand Lab</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="site-header">
-    <nav class="navigation">
-        <a href="/" class="brand-logo">CKM Brand Atelier</a>
+    <header>
+        <h1>Brand Lab</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="studio.html">Create a Brand</a>
+        </nav>
+    </header>
 
-        <div class="navigation-links">
-            <a href="#studio">AI Studio</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#about">About</a>
-        </div>
+    <main>
+        <section class="intro">
+            <h2>Bring your business idea to life</h2>
+            <p>Use AI to create a brand based on your business ideas,
+                favorite colors, and personal style.</p>
+            <a href="studio.html" class="button">Get Started</a>
+        </section>
 
-        <div id="modelStatus">AI model: checking</div>
-    </nav>
-</header>
+        <section class="features">
+            <h2>What can you create?</h2>
 
-<main>
-    <section class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">AI Brand Design Studio</p>
-            <h1>CKM Brand Atelier</h1>
-            <p>Add your main website description here.</p>
-            <a href="#studio" class="primary-button">Open the Studio</a>
-        </div>
-
-        <div class="hero-image">
-            <!-- Add your CKM logo or hero image here. -->
-        </div>
-    </section>
-
-    <section id="studio" class="studio-section">
-        <div class="studio-heading">
-            <p class="eyebrow">Customer Art Direction</p>
-            <h2>Design Your Image</h2>
-            <p>Choose the colors, style, composition, and settings that will build the AI prompt.</p>
-        </div>
-
-        <div class="studio-layout">
-            <aside class="control-panel">
-                <form id="designForm">
-                    <div class="form-field">
-                        <label for="subject">What should the image show?</label>
-                        <textarea id="subject" name="subject" placeholder="Describe the image you want..." required></textarea>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="industry">Industry</label>
-                        <select id="industry" name="industry">
-                            <option value="creative-studio">Creative Studio</option>
-                            <option value="fashion">Fashion and Beauty</option>
-                            <option value="coffee">Coffee and Hospitality</option>
-                            <option value="technology">Technology</option>
-                            <option value="automotive">Automotive</option>
-                            <option value="real-estate">Real Estate</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="designType">Design Type</label>
-                        <select id="designType" name="designType">
-                            <option value="brand-campaign">Brand Campaign</option>
-                            <option value="logo-concept">Logo Concept</option>
-                            <option value="mood-board">Mood Board</option>
-                            <option value="packaging">Packaging Mockup</option>
-                            <option value="social-media">Social Media Campaign</option>
-                            <option value="website-hero">Website Hero Image</option>
-                        </select>
-                    </div>
-
-                    <fieldset class="form-field">
-                        <legend>Visual Style</legend>
-                        <div id="styleOptions" class="style-options">
-                            <button type="button" class="style-button active" data-style="Luxury editorial">Luxury Editorial</button>
-                            <button type="button" class="style-button" data-style="Minimal">Minimal</button>
-                            <button type="button" class="style-button" data-style="Avant-garde">Avant-Garde</button>
-                            <button type="button" class="style-button" data-style="Organic">Organic</button>
-                            <button type="button" class="style-button" data-style="Cinematic">Cinematic</button>
-                        </div>
-                    </fieldset>
-
-                    <div class="form-field">
-                        <label for="lighting">Lighting</label>
-                        <select id="lighting" name="lighting">
-                            <option value="soft studio lighting">Soft Studio Lighting</option>
-                            <option value="golden hour lighting">Golden-Hour Lighting</option>
-                            <option value="cinematic lighting">Cinematic Lighting</option>
-                            <option value="bright daylight">Bright Daylight</option>
-                            <option value="moody lighting">Moody Lighting</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="composition">Composition</label>
-                        <select id="composition" name="composition">
-                            <option value="editorial composition">Editorial Composition</option>
-                            <option value="centered composition">Centered Composition</option>
-                            <option value="asymmetrical composition">Asymmetrical Composition</option>
-                            <option value="macro product detail">Macro Product Detail</option>
-                            <option value="wide environmental scene">Wide Environmental Scene</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="details">Materials and Details</label>
-                        <textarea id="details" name="details" placeholder="Embossed paper, brushed gold, soft shadows..."></textarea>
-                    </div>
-
-                    <fieldset class="form-field">
-                        <legend>Custom Color Palette</legend>
-                        <div id="colorPalette" class="color-palette">
-                            <div class="color-field">
-                                <input type="color" id="colorOne" value="#D9BD72">
-                                <label for="colorOne">Primary</label>
-                            </div>
-                            <div class="color-field">
-                                <input type="color" id="colorTwo" value="#8A1C3A">
-                                <label for="colorTwo">Secondary</label>
-                            </div>
-                            <div class="color-field">
-                                <input type="color" id="colorThree" value="#42584E">
-                                <label for="colorThree">Accent</label>
-                            </div>
-                            <div class="color-field">
-                                <input type="color" id="colorFour" value="#F3EDE1">
-                                <label for="colorFour">Background</label>
-                            </div>
-                            <div class="color-field">
-                                <input type="color" id="colorFive" value="#171713">
-                                <label for="colorFive">Dark Tone</label>
-                            </div>
-                        </div>
-                    </fieldset>
-
-                    <div class="form-field">
-                        <label for="avoid">What should the AI avoid?</label>
-                        <textarea id="avoid" name="avoid" placeholder="Watermarks, distorted objects, blurry details..."></textarea>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="imageAmount">Amount of Images</label>
-                        <input type="number" id="imageAmount" name="imageAmount" min="1" max="8" value="4">
-                    </div>
-
-                    <div class="form-field">
-                        <label for="aspectRatio">Image Shape</label>
-                        <select id="aspectRatio" name="aspectRatio">
-                            <option value="landscape">Landscape 16:9</option>
-                            <option value="square">Square 1:1</option>
-                            <option value="portrait">Portrait 9:16</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="qualityLevel">CPU Quality Check</label>
-                        <select id="qualityLevel" name="qualityLevel">
-                            <option value="relaxed">Relaxed</option>
-                            <option value="normal" selected>Normal</option>
-                            <option value="strict">Strict and Palette Matching</option>
-                        </select>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="button" id="buildPromptButton">Build Prompt</button>
-                        <button type="submit" id="generateButton">Generate Images</button>
-                        <button type="button" id="cancelButton" disabled>Stop Generation</button>
-                    </div>
-                </form>
-            </aside>
-
-            <section class="generation-panel">
-                <div class="prompt-section">
-                    <p class="eyebrow">Final AI Prompt</p>
-                    <h2>Your Generated Prompt</h2>
-                    <p>This prompt will be sent to the backend image generator.</p>
-
-                    <div id="promptPreview" class="prompt-preview">
-                        Your generated prompt will appear here.
-                    </div>
-
-                    <button type="button" id="copyPromptButton">Copy Prompt</button>
+            <div class="cards">
+                <div class="card">
+                    <h3>Brand Identity</h3>
+                    <p>Generate a business name, slogan, and brand description.</p>
                 </div>
 
-                <div id="generationProgress" class="generation-progress" hidden>
-                    <div class="progress-heading">
-                        <strong id="progressTitle">Preparing Image Batch</strong>
-                        <span id="progressCount">0 / 0 approved</span>
-                    </div>
-
-                    <div class="progress-bar">
-                        <div id="progressBarFill" class="progress-bar-fill"></div>
-                    </div>
-
-                    <p id="generationMessage">Waiting to begin.</p>
+                <div class="card">
+                    <h3>Colors and Fonts</h3>
+                    <p>Create a color palette and choose fonts for your brand.</p>
                 </div>
 
-                <div class="generation-statistics">
-                    <div class="statistic">
-                        <strong id="approvedCount">0</strong>
-                        <span>Approved</span>
-                    </div>
-                    <div class="statistic">
-                        <strong id="attemptCount">0</strong>
-                        <span>Attempts</span>
-                    </div>
-                    <div class="statistic">
-                        <strong id="averageRenderTime">0s</strong>
-                        <span>Average Render</span>
-                    </div>
-                    <div class="statistic">
-                        <strong id="redoCount">0</strong>
-                        <span>Regenerated</span>
-                    </div>
+                <div class="card">
+                    <h3>Brand Images</h3>
+                    <p>Generate AI images based on your products and ideas.</p>
                 </div>
 
-                <section id="gallery" class="gallery-section">
-                    <div class="section-heading">
-                        <p class="eyebrow">Approved Results</p>
-                        <h2>Generated Images</h2>
-                    </div>
+                <div class="card">
+                    <h3>Marketing Ideas</h3>
+                    <p>Get social media ideas and suggestions for promoting your business.</p>
+                </div>
+            </div>
+        </section>
 
-                    <div id="imageGallery" class="image-gallery">
-                        <!-- Approved images will be inserted here. -->
-                    </div>
+        <section class="about">
+            <h2>How It Works</h2>
+            <p>Answer five short sections about your business.
+                Brand Lab uses the Gemini API to turn your answers
+                into a personalized brand.</p>
+        </section>
+    </main>
 
-                    <div id="emptyGallery" class="empty-gallery">
-                        Your approved images will appear here when the batch is complete.
-                    </div>
-                </section>
+    <footer>
+        <p>Brand Lab | CSCI 331 Group Project</p>
+    </footer>
 
-                <section class="quality-section">
-                    <div class="section-heading">
-                        <p class="eyebrow">Automatic Inspection</p>
-                        <h2>CPU Quality-Check Log</h2>
-                        <p>Failed images will be rejected and generated again.</p>
-                    </div>
-
-                    <div id="qualityLog" class="quality-log">
-                        <!-- Quality-check results will be inserted here. -->
-                    </div>
-                </section>
-            </section>
-        </div>
-    </section>
-
-    <section id="about" class="about-section">
-        <div>
-            <p class="eyebrow">About CKM</p>
-            <h2>Add Your Brand Story</h2>
-            <p>Fill this section with information about CKM Brand Atelier and your creative approach.</p>
-        </div>
-    </section>
-</main>
-
-<footer class="site-footer">
-    <div>
-        <strong>CKM Brand Atelier</strong>
-        <p>Add your footer description here.</p>
-    </div>
-
-    <div>
-        <a href="#studio">AI Studio</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#about">About</a>
-    </div>
-
-    <p>&copy; 2026 CKM Brand Atelier</p>
-</footer>
-
-<script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
