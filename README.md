@@ -11,7 +11,8 @@ What it does
 How to run
 You need Node.js 22 or newer.
 
-1. Run `npm install`
+1. Open a terminal and go into the project folder: `cd "Final Project"`
+2. Run `npm install`
 2. Make a `.env` file with your Gemini key:
    GEMINI_API_KEY=your key here
    GEMINI_MODEL=model name

@@ -40,6 +40,7 @@ function displayBrand() {
         image.hidden = false;
     }
 
+    // colors
     const palette = document.getElementById("colorPalette");
 
     for (let color of brand.colorPalette || []) {

@@ -18,6 +18,9 @@ fs.mkdirSync(__dirname + "/images", { recursive: true });
 
 app.use("/images", express.static(__dirname + "/images"));
 
+app.use("/Examples", express.static(__dirname + "/Examples"));
+
+// make the brand
 app.post("/api/generate-brand", async function (req, res) {
     const answers = req.body;
 
@@ -93,6 +96,7 @@ app.post("/api/generate-brand", async function (req, res) {
                 Make the image match the brand's personality.
             `;
 
+            // make the image
             const imageResponse = await ai.models.generateContent({
                 model: process.env.GEMINI_IMAGE_MODEL,
                 contents: imagePrompt,

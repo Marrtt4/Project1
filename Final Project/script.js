@@ -27,10 +27,12 @@ function showStep() {
     }
 
     backBtn.disabled = currentStep === 0;
+
     nextBtn.hidden = currentStep === pages.length - 1;
     generateBtn.hidden = currentStep !== pages.length - 1;
 }
 
+// next button
 nextBtn.addEventListener("click", function () {
     if (currentStep === 0) {
         const business = document.getElementById("business");
@@ -49,7 +51,6 @@ backBtn.addEventListener("click", function () {
     currentStep--;
     showStep();
 });
-
 
 document.getElementById("brandForm").addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -85,6 +86,7 @@ document.getElementById("brandForm").addEventListener("submit", async function (
     steps[4].querySelector("span").textContent = "✓";
 
     try {
+        // send to server
         const response = await fetch("/api/generate-brand", {
             method: "POST",
             headers: {
@@ -110,6 +112,5 @@ document.getElementById("brandForm").addEventListener("submit", async function (
         showStep();
     }
 });
-
 
 showStep();
